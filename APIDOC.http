@@ -1,0 +1,58 @@
+###
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "sajitha",
+    "password": "password@12",
+    "email": "sajitha@gmail.com",
+    "phone": "9876543210"
+}
+
+###
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/json
+
+{
+    
+    "username": "sajitha",
+    "password": "password@12"
+}
+
+###
+POST http://127.0.0.1:8000/api/complaint/
+Content-Type: application/json
+Authorization: Token 9acd4df179d318166af9885673598038331f9daf
+
+{
+    "title": "Bus is delayed",
+    "description": "The bus was 30 minutes late today.",
+    "complaint_type": "Bus Delay",
+    "bus_number": "KL15AB1234",
+    "route": "Thrissur to Ernakulam",
+    "priority": "High",
+    "status": "Reported"
+}
+
+###
+GET http://127.0.0.1:8000/api/complaint/
+Accept: application/json
+Authorization: Token 9acd4df179d318166af9885673598038331f9daf
+
+###
+PATCH http://127.0.0.1:8000/api/complaint/1/
+Content-Type: application/json
+Authorization: Token 9acd4df179d318166af9885673598038331f9daf
+
+{
+   
+    "route": "Thrissur to kozhikode"
+}
+
+
+
+###
+GET http://127.0.0.1:8000/api/complaint/1/
+Content-Type: application/json
+Authorization: Token 9acd4df179d318166af9885673598038331f9daf
+
